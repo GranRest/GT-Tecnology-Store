@@ -1,4 +1,4 @@
-import { ArrowLeft, MessageCircleMore, ShoppingCart, Check } from "lucide-react";
+import { ArrowLeft, MessageCircleMore, ShoppingCart, Check, Flame, TrendingUp, ShieldCheck, Truck, Lock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import EmptyState from "../components/EmptyState";
@@ -190,25 +190,71 @@ function ProductDetailPage() {
               {product.description}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-col gap-4">
               <span className="font-display text-4xl font-bold text-white">
                 {formatCurrency(product.price)}
               </span>
-              <span className="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-300">
-                {product.stock
-                  ? `${product.stock} disponibles`
-                  : "Disponible bajo pedido"}
-              </span>
+
+              {product.stock ? (
+                <div className="flex flex-col gap-3 rounded-2xl border border-white/5 bg-gradient-to-br from-white/5 to-transparent p-4 shadow-inner ring-1 ring-white/10 relative overflow-hidden">
+                  {/* Decorative glow */}
+                  <div className={`absolute -right-10 -top-10 h-32 w-32 blur-3xl rounded-full ${product.stock <= 5 ? 'bg-rose-500/20' : 'bg-amber-500/20'}`}></div>
+
+                  <div className="flex items-center justify-between relative z-10">
+                    <div className="flex items-center gap-2">
+                      <div className="relative flex h-3 w-3 items-center justify-center">
+                        <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${product.stock <= 5 ? 'bg-rose-400' : 'bg-brand-400'}`}></span>
+                        <span className={`relative inline-flex h-2 w-2 rounded-full ${product.stock <= 5 ? 'bg-rose-500' : 'bg-brand-500'}`}></span>
+                      </div>
+                      <span className={`text-sm font-bold ${product.stock <= 5 ? 'text-rose-400' : 'text-amber-400'}`}>
+                        {product.stock <= 5 ? `¡Date prisa! Solo quedan ${product.stock} en stock` : `Stock limitado: Quedan ${product.stock}`}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1 rounded-full bg-white/5 px-2 py-1 text-[10px] font-semibold tracking-wider text-slate-300 uppercase">
+                      <TrendingUp className="h-3 w-3 text-brand-400" />
+                      Alta demanda
+                    </div>
+                  </div>
+
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-800 relative z-10">
+                    <div 
+                      className={`h-full rounded-full transition-all duration-1000 ${product.stock <= 5 ? 'bg-gradient-to-r from-rose-600 to-rose-400' : 'bg-gradient-to-r from-amber-600 to-amber-400'}`}
+                      style={{ width: `${Math.max(15, Math.min(100, (product.stock / 20) * 100))}%` }}
+                    />
+                  </div>
+
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-400 relative z-10">
+                    <Flame className={`h-3.5 w-3.5 ${product.stock <= 5 ? 'text-rose-400' : 'text-amber-400'}`} />
+                    {product.stock <= 5 
+                      ? 'Otras personas están viendo este producto ahora mismo.' 
+                      : 'Varias personas tienen este producto en su carrito.'}
+                  </p>
+                </div>
+              ) : (
+                <span className="inline-block w-fit rounded-full border border-emerald-400/20 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-300">
+                  Disponible bajo pedido
+                </span>
+              )}
             </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="mt-8 flex flex-col gap-3">
+              <a
+                href={buildSingleProductWhatsAppLink(product)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full items-center justify-center rounded-full bg-accent-whatsapp px-6 py-4 text-base font-bold text-white shadow-lg shadow-emerald-500/20 transition-all duration-300 hover:scale-[1.02] hover:brightness-110 active:scale-95"
+              >
+                <MessageCircleMore className="mr-2 h-5 w-5" />
+                Comprar por WhatsApp
+              </a>
+
               <button
                 type="button"
                 onClick={handleAddToCart}
                 disabled={isAdded}
-                className={`button-primary transition-all duration-300 ${
+                className={`inline-flex w-full items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10 active:scale-95 ${
                   isAdded
-                    ? "!bg-emerald-500 scale-[1.02] shadow-[0_0_20px_rgba(16,185,129,0.4)]"
+                    ? "!border-emerald-500/50 !bg-emerald-500/20 shadow-[0_0_20px_rgba(16,185,129,0.2)]"
                     : ""
                 }`}
               >
@@ -224,16 +270,21 @@ function ProductDetailPage() {
                   </>
                 )}
               </button>
+            </div>
 
-              <a
-                href={buildSingleProductWhatsAppLink(product)}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-accent-whatsapp px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:brightness-110"
-              >
-                <MessageCircleMore className="mr-2 h-4 w-4" />
-                Comprar por WhatsApp
-              </a>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-2xl bg-white/5 py-4 px-2 sm:justify-between sm:px-6 ring-1 ring-white/10">
+              <div className="flex items-center gap-2 text-sm font-medium text-slate-300">
+                <ShieldCheck className="h-4 w-4 text-brand-400" />
+                Garantía
+              </div>
+              <div className="flex items-center gap-2 text-sm font-medium text-slate-300">
+                <Truck className="h-4 w-4 text-brand-400" />
+                Envíos a todo Ecuador
+              </div>
+              <div className="flex items-center gap-2 text-sm font-medium text-slate-300">
+                <Lock className="h-4 w-4 text-brand-400" />
+                Pago seguro
+              </div>
             </div>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-3">

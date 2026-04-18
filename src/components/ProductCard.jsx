@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { ShoppingCart, Check } from "lucide-react";
+import { ShoppingCart, Check, MessageCircleMore } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { getCategoryInfo } from "../data/categories";
 import { formatCurrency } from "../utils/currency";
+import { buildSingleProductWhatsAppLink } from "../utils/whatsapp";
 
 function ProductCard({ product }) {
   const { addToCart } = useCart();
@@ -51,28 +52,39 @@ function ProductCard({ product }) {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleAddToCart}
-          disabled={isAdded}
-          className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-white transition-all duration-300 ${
-            isAdded
-              ? "bg-emerald-500 scale-[1.02] shadow-[0_0_20px_rgba(16,185,129,0.4)]"
-              : "bg-slate-950 hover:bg-brand-700 active:scale-95"
-          }`}
-        >
-          {isAdded ? (
-            <>
-              <Check className="h-4 w-4 animate-[bounce_1s_ease-in-out]" />
-              <span>¡Agregado con éxito!</span>
-            </>
-          ) : (
-            <>
-              <ShoppingCart className="h-4 w-4" />
-              <span>Agregar al carrito</span>
-            </>
-          )}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            disabled={isAdded}
+            className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-white transition-all duration-300 ${isAdded
+                ? "bg-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.4)]"
+                : "bg-slate-950 hover:bg-brand-700 active:scale-95"
+              }`}
+          >
+            {isAdded ? (
+              <>
+                <Check className="h-4 w-4 animate-[bounce_1s_ease-in-out]" />
+                <span>¡Agregado con éxito!</span>
+              </>
+            ) : (
+              <>
+                <ShoppingCart className="h-4 w-4" />
+                <span>Agregar al carrito</span>
+              </>
+            )}
+          </button>
+
+          <a
+            href={buildSingleProductWhatsAppLink(product)}
+            target="_blank"
+            rel="noreferrer"
+            title="Preguntar por WhatsApp"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-whatsapp text-white shadow-lg shadow-emerald-500/20 transition-all duration-300 hover:scale-110 hover:brightness-110 active:scale-95"
+          >
+            <MessageCircleMore className="h-5 w-5" />
+          </a>
+        </div>
       </div>
     </article>
   );
